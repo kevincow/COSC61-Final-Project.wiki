@@ -2,7 +2,7 @@
 
 Info about datasets: https://github.com/kevincow/COSC61-Final-Project/wiki/Dataset
 
-## Potential Questions:
+## Potential Questions
 1. How important is home-team advantage? How many times has the home team won and how many times has the away team won?
 2. Which franchises have been the most successful (in terms of winning games, not necessarily championships)?
 3. Are strikeouts becoming more common at the professional level? Which decades have had the highest average number of strikeouts per game?
