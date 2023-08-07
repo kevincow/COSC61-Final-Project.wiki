@@ -9,7 +9,6 @@ Info about datasets: https://github.com/kevincow/COSC61-Final-Project/wiki/Datas
 4. Just looking at the past thirty years, have game lengths increased? Is there a relationship between game lengths and the attendance of a game?
 
 ## ER Diagram
-The .mwb file which contains the diagram can be found [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-db.mwb).
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/0616b603-d21f-46ed-a569-c08d0218d855)
 
 
