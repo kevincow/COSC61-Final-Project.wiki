@@ -1,11 +1,16 @@
-Welcome to the COSC61-Final-Project wiki!
+# Welcome to the COSC61-Final-Project wiki!
 
 Info about datasets: https://github.com/kevincow/COSC61-Final-Project/wiki/Dataset
 
-Potential Questions:
+## Potential Questions:
 1. How important is home-team advantage? How many times has the home team won and how many times has the away team won?
 2. Which franchises have been the most successful (in terms of winning games, not necessarily championships)?
 3. Are strikeouts becoming more common at the professional level? Which decades have had the highest average number of strikeouts per game?
 4. Just looking at the past thirty years, have game lengths increased? Is there a relationship between game lengths and the attendance of a game?
+
+## ER Diagram
+
+![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/0616b603-d21f-46ed-a569-c08d0218d855)
+
 
 
