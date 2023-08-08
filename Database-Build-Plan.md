@@ -46,5 +46,5 @@ While the .csv files need to be cleaned, any manipulation and transformation on 
   * Filter out/rename the appropriate columns (see ER diagram), which should give us the data we need for our game_stats table. 
   * SET game_id as the primary key and also a foreign key which references game_id from game. 
   * SET team_id as another primary key (which should be the remnant of visitor_id or home_id from the game table), and SET it as a foreign key which references team_id from team.
-* CREATE a new lineup table that is created in a similar fashion as game_stats, except we select the attributes pertaining to the starting lineup from game_log.csv instead of the game stats. 
+* CREATE a new game_lineup table that is created in a similar fashion as game_stats, except we select the attributes pertaining to the starting lineup from game_log.csv instead of the game stats. 
 * DELETE any tables that will no longer be used in the database.
