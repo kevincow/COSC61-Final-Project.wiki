@@ -14,7 +14,8 @@ Database build plan: https://github.com/kevincow/COSC61-Final-Project/wiki/Datab
 The .mwb file for this diagram can be found [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-db.mwb).
 In addition, [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-db.png) is my diagram but in better resolution.
 
-![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/0616b603-d21f-46ed-a569-c08d0218d855)
+![baseball-ER](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/388e73fc-5281-4cec-b7c2-26fe58f13187)
+
 
 
 
