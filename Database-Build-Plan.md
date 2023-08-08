@@ -22,19 +22,16 @@ While the .csv files need to be cleaned, any manipulation and transformation on 
 * For the table created by Parks.csv, SET park_id (we renamed park.key to park_id) as the primary key.
 * CREATE a team_season table that SELECTS team_id, season (renamed from year), park_id, league_id, division, rank, wins, losses, league_championship (renamed from LgWin), and world_series FROM the table created by Teams.csv. 
   * SET team_id and season as a composite primary key, and SET team_id, park_id, and league_id as foreign keys. 
-* CREATE a player table that SELECTS FROM the table created by People.csv (use the columns from the ER diagram). 
-  * SET player_id as the primary key
+* CREATE a playermanager table that SELECTS FROM the table created by People.csv (use the columns from the ER diagram). 
+  * SET playermanager_id as the primary key
 * CREATE a new stint table with a primary key stint_id that auto_increments. 
   * INSERT into the stint_table the following subquery: (SELECT distinct player_id, year_id, and stint values FROM the table created after JOINING the tables created by Batting.csv, Pitching.csv, and Fielding.csv). 
-  * SET player_id and team_id as foreign keys.
+  * SET playermanager_id and team_id as foreign keys.
 * CREATE a new hitting_stats table FROM the table created by JOINING stint and the table created by Batting.csv.
-  * DELETE the player_id, year, stint, and team_id columns in this new table
+  * DELETE the playermanager_id, year, stint, and team_id columns in this new table
   * SET stint_id as both a primary key and a foreign key that references stint
 * CREATE a new pitching_stats table similar to how the hitting_stats table was created, but instead we use the table created by Pitching.csv instead of Batting.csv. 
 * CREATE a new fielding_stats table similar to how hitting_stats and pitching_stats were created, but instead we use the table created by Fielding.csv. Moreover, SET pos as a primary key. 
-* We use the table created by Managers.csv for the manager_stats table. 
-  * SET player_id and season (year) as primary keys
-  * SET player_id and team_id as foreign keys
 * CREATE a new umpire table that SELECTS unique umpire_ids and names FROM the table created by games_logs.csv. 
   * SET umpire_id as the primary key
 * CREATE a new game table with an attribute game_id that serves as a primary key which is auto_incremented. 
