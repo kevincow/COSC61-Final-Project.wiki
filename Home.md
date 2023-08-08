@@ -12,9 +12,10 @@ Database build plan: https://github.com/kevincow/COSC61-Final-Project/wiki/Datab
 
 ## ER Diagram
 The .mwb file for this diagram can be found [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-db.mwb).
-In addition, [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-ER.png) is my diagram but in better resolution. I also elaborate more on my ER diagram [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-ER.md). 
+In addition, [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/ER-diagram.png) is my diagram but in better resolution. I also elaborate more on my ER diagram [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/baseball-ER.md). 
 
-![baseball-ER](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/7bbfabc6-8ad0-4b5e-8a5d-8d9ecd6873c7)
+![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/9b2c3c7f-49af-4c5c-a9fb-328b8910222b)
+
 
 
 
