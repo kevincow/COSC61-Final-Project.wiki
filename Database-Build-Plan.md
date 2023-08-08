@@ -1,11 +1,11 @@
 ## Pre-import manipulation/transformation
 While the .csv files need to be cleaned, any manipulation and transformation on the original datasets can be done after they are imported into MySQL. The files are importable the way they are right now.
 
-## Import processes:
+## Import processes
 * Create a new database schema (CREATE DATABASE baseball)
 * Select the newly created database schema and use the “Table Data Import Wizard” to import all necessary .csv files (game_logs.csv, Batting.csv, Fielding.csv, Managers.csv, Parks.csv, People.csv, Pitching.csv, Teams.csv, TeamsFranchises.csv). 
 
-## Post-import data cleaning:
+## Post-import data cleaning
 * Delete all columns from each table that I will not be using. 
 * game_logs.csv and all of the other .csv files are from two different datasets. The first thing we want to do is ensure that the shared keys (park_id, team_id, and all of the player/manager ids) are unified so that there are no discrepancies across the datasets.
   * Almost all of the keys should be consistent across the tables in spite of being from different datasets. In order to find keys that are not consistent, we can do a full outer join using game_logs and each of the tables produced by the other .csv files. 
