@@ -6,9 +6,9 @@ While the .csv files need to be cleaned, any manipulation and transformation on 
 * Select the newly created database schema and use the “Table Data Import Wizard” to import all necessary .csv files (game_logs.csv, Batting.csv, Fielding.csv, Managers.csv, Parks.csv, People.csv, Pitching.csv, Teams.csv, TeamsFranchises.csv). 
 
 ## Post-import data cleaning
-* Delete all columns from each table that I will not be using. 
+* DELETE all columns from each table that I will not be using. 
 * game_logs.csv and all of the other .csv files are from two different datasets. The first thing we want to do is ensure that the shared keys (park_id, team_id, and all of the player/manager ids) are unified so that there are no discrepancies across the datasets.
-  * Almost all of the keys should be consistent across the tables in spite of being from different datasets. In order to find keys that are not consistent, we can do a full outer join using game_logs and each of the tables produced by the other .csv files. 
+  * Almost all of the keys should be consistent across the tables in spite of being from different datasets. In order to find keys that are not consistent, we can do a FULL OUTER JOIN using game_logs and each of the tables produced by the other .csv files. The ids that are null represent cross-table inconsistencies.
   * In order to change these inconsistent primary keys, we can use the fact that there are multiple superkeys besides the id primary key in each dataset. We can reverse engineer finding the id primary key by finding these other attributes that match across datasets. 
     * For example, let’s say there are two different player_ids for the same player. In that case, we can look for matching names, teams, seasons, and positions in the two datasets, and copy over one of the player_ids onto the other player_id so that they are now consistent. 
 * RENAME columns so that they are more aligned with the naming conventions used in the ER diagram.
