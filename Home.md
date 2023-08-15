@@ -17,6 +17,7 @@ In addition, [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/E
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/9b2c3c7f-49af-4c5c-a9fb-328b8910222b)
 
 ## Implemented Schema
+The script to produce this schema can be found [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/create-baseball-schema.sql).
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/0aa3d894-1cd7-4005-b47d-29cb7ada324c)
 
 
