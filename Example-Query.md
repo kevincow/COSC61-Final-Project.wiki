@@ -14,6 +14,8 @@ GROUP BY season
 ORDER BY strikeouts_per_game DESC;
 ```
 
+One can think of the strikeouts_per_game as the expected number of times a player will strikeout in one single game. The query groups this value by year so the yearly trend can be analyzed.
+
 ## Results
 
 <img width="216" alt="image" src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/d133f57c-5b01-4f75-abe4-0740df49123a">
