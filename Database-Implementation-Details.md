@@ -1,1 +1,1 @@
-Here, we discuss the details of the process towards implementing my database.
+Here, we discuss the details of the process towards implementing the database.
