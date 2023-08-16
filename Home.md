@@ -25,6 +25,8 @@ Output displaying the schema using the `SHOW TABLES` command:
 
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/682e00f3-d068-4b9f-8cd8-c51aca4e3051)
 
+Table schema displayed using the `DESCRIBE` command:
+
 ### fielding_stats
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/812599e8-2ed9-4afa-b7aa-a4776b3183c3)
 
