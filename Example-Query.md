@@ -1,4 +1,4 @@
-Here are two example queries, the first of which answer one of the sample questions on the front page of the wiki and the second of which also demonstrates a good example of the database's application towards analytics.
+Here are two example queries, the first of which answer one of the sample questions on the front page of the wiki and the second of which also demonstrates a good, sophisticated example of the database's application towards analytics.
 
 ## Question #1
 
