@@ -1,3 +1,26 @@
+## Broad Rundown of Logical Flow
+* Pre-Import Preparations
+    * Upload datasets using Python's Pandas library
+    * Make any modifications to the dataset that would be inefficient to execute in MySQL
+        * Unify the playerID values across the tables via the merge function in Pandas
+    * Write the updated dataset back to .csv format
+* Import Method
+    * Reconfigure database import and security settings by creating and/or modifying the my.cnf file. 
+    * Create the desired database schema 
+        * Series of `CREATE TABLE` SQL commands -- code is provided in [create-baseball-schema.sql](https://github.com/kevincow/COSC61-Final-Project/blob/main/create-baseball-schema.sql)
+    * Create tables to capture the data that will be imported from the dataset and use the `LOAD DATA LOCAL INFILE` command to load in the data into these tables
+* Post-Import Modifications
+    * Clean the tables generated from importing the datasets
+        * Change string date values into DATETIME format
+        * Change all instances of -1 into 0 (explained below)
+        * Update missing or incorrect values to NULL 
+        * Fix discrepancies across keys in different datasets 
+             * Use outer joins to help detect discrepancies
+             * Use the error log to also help detect discrepancies after failed insert attempts when there is some key violations
+    * Insert the data from the cleaned datasets into our tables of our schema
+        * INSERT statement with subqueries on the cleaned dataset tables
+    * Drop the tables that were created by importing the .csv files
+
 ## Pre-Import Preparations
 There is not much pre-import preparations that are necessary, as the data in its original state can almost be imported immediately into MySQL and any data cleaning can be done using SQL. However, tasks can often be done much more efficiently when delegated to Python's pandas library. In particular, reconciling the different playerIDs across the different .csv files required the help of Pandas. 
 
