@@ -6,7 +6,7 @@ Since one of the datasets features numerous playerIDs (each used in different da
 ## Import Method
 
 ### Reconfiguring Importation & Database Security Settings
-Although I initially wanted to use Table Data Importation Wizard, I realized that there was far too much data for the Importation Wizard to process in a timely manner. Therefore, I decided to use the `Load Data Local Infile` command in order to load the data from my .csv files into MySQL relations. Before I could successfully import data into MySQL workbench, I had to modify MySQL's security settings.
+Although I initially wanted to use Table Data Importation Wizard, I realized that there was far too much data for the Importation Wizard to process in a timely manner. Therefore, I decided to use the `LOAD DATA LOCAL INFILE` command in order to load the data from my .csv files into MySQL relations. Before I could successfully import data into MySQL workbench, I had to modify MySQL's security settings.
 
 This can be accomplished in the following manner on the command-line:
 1. ```cd /etc/```
@@ -21,10 +21,10 @@ secure_file_priv=""
 5. Reboot the connection to MySQL. 
 
 ### MySQL importation
-Now that the security settings have been modified to allow for the `Load Data Local Infile` command, we can use the `Load Data Local Infile` command to load each .csv file that I needed to construct my database. It was a quick two-step process to load in the data:
+Now that the security settings have been modified to allow for the `LOAD DATA LOCAL INFILE` command, we can use it to load each .csv file that I needed to construct my database. It was a quick two-step process to load in the data:
 
 1. Create the table that the .csv file will be loaded into using a `CREATE TABLE` statement.
-2. Using the `Load Data Local Infile` command, like so:
+2. Using the `LOAD DATA LOCAL INFILE` command, like so:
 ```
 LOAD DATA LOCAL INFILE 'Path/To/File'
 INTO TABLE name_of_table_that_was_just_created
