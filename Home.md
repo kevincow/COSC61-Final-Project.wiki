@@ -25,7 +25,7 @@ Output displaying the schema using the `SHOW TABLES` command:
 
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/682e00f3-d068-4b9f-8cd8-c51aca4e3051)
 
-Table schema displayed using the `DESCRIBE` command:
+Table schema displayed using the `DESCRIBE` command [here](https://github.com/kevincow/COSC61-Final-Project/wiki/Individual-Table-Schema).
 
 
 
