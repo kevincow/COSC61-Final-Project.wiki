@@ -7,6 +7,8 @@ Since one of the datasets features numerous playerIDs (each used in different da
 
 The importation SQL script can be found [here](https://github.com/kevincow/COSC61-Final-Project/blob/main/data-importation.sql). The first 1550 lines of the script is focused solely on importing and cleaning the data from the .csv files such that there will be no issues when filling up the desired tables. The remaining lines of code is dedicated to filling up the tables in our database schema. By first extensively cleaning the data imported from .csv files, we can simplify the process of inserting data into the empty tables of the database schema. Each table can be filled up with the correct data with essentially just one `INSERT` statement with a subquery. 
 
+The specifics of the data cleaning can be found in the form of comments throughout the importation SQL script. 
+
 ### Reconfiguring Importation & Database Security Settings
 Although I initially wanted to use Table Data Importation Wizard, I realized that there was far too much data for the Importation Wizard to process in a timely manner. Therefore, I decided to use the `LOAD DATA LOCAL INFILE` command in order to load the data from my .csv files into MySQL relations. Before I could successfully import data into MySQL workbench, I had to modify MySQL's security settings.
 
