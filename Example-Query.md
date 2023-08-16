@@ -29,6 +29,32 @@ Do the Yankees, on average, score more runs when Derek Jeter is leading off, rel
 
 ## Query #2
 
+First, we need the help of the function to help obtain the total runs from the linescore stored in string form. 
+```
+DELIMITER //
+CREATE FUNCTION SumDigits(str TEXT) RETURNS INT
+DETERMINISTIC
+BEGIN
+	DECLARE i INT DEFAULT 1;
+    DECLARE sum INT DEFAULT 0;
+    DECLARE currentChar CHAR(1);
+    DECLARE strLength INT;
+    
+    SET strLength = CHAR_LENGTH(str);
+    
+    WHILE i <= strLength DO
+		SET currentChar = SUBSTRING(str, i, 1);
+        IF currentChar REGEXP '^[0-9]$' THEN
+			SET sum = sum + CAST(currentChar AS UNSIGNED);
+		END IF;
+        SET i = i + 1;
+	END WHILE;
+    
+    RETURN SUM;
+END //
+DELIMITER ;
+```
+
 ```
 SELECT
     A.avg_runs AS average_runs_Jeter_leadoff,
