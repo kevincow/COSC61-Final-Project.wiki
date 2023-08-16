@@ -21,6 +21,11 @@ The script to produce this schema can be found [here](https://github.com/kevinco
 
 ![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/0aa3d894-1cd7-4005-b47d-29cb7ada324c)
 
+Output displaying the schema using the `SHOW TABLES` command:
+
+![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/682e00f3-d068-4b9f-8cd8-c51aca4e3051)
+
+
 
 
 
