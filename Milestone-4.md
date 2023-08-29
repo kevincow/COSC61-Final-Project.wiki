@@ -23,12 +23,12 @@ Here is the general timeline of how I implemented the Immaculate Grid game, list
     * Now that the game generally worked, I could now focus on extensive testing/debugging any issues in addition to making the interface look cooler.
     * Updated `styles.css` to its current form. Changed fonts, colors, and the scalings/sizes of certain objects in the interface so that it all looked more visually appealing.
     * The game ran pretty well sometimes, but there were often moments when the JSON encoding/decoding functions somehow mess up, making it sometimes impossible transferring data between my JS and PHP files. Checking the console logs, I get the following error. It should be noted that I used `console.log()` on the JSON encoded message in addition to analyzing the network packet itself and there appears to be nothing wrong syntactically with the JSON message. If I try to JSON decode this message, I get a NULL array and an error, causing my code to crash.
-
-![IMG_2322](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/2f6a07f0-7aff-4f5e-b2a1-c74aeb013505)
-
     * In order to side-step this issue, I created a back-up plan when I try fetching. In addition to directly decoding the JSON message (which often produces errors), I also write the JSON-encoded message to a .txt file and ensure that the contents of the file is properly trimmed (e.g. no spaces or new-lines, though this wasn't really necessary). Then I read and copy the string from the .txt file, and then using substring/parsing techniques I am able to extract the data from the file and store them into variables. The first few lines of `check_answer.php` demonstrate this. When I send the response back to JS from PHP, I write the response to another .txt file, and have the catch statement of the JSON fetch in my JS file use the data that was written to this other .txt file. 
         * It should be noted that pure JS does not allow for reading/writing to files due to security issues, and I did not have a thorough understanding of how node.js worked at this point in time in order to use it to sidestep this issue. Instead, I created the file `JSON_alternative.php` that has a simple function that does this job for `script.js`. It essentially reads the .txt file that was just created and then sends over the contents to `script.js`. 
     * This took 24 hours. Most of this time was in an attempt to understand why JSON failed to encode at times. I tried going through the internet to see if there was anything I was doing wrong, and it seemed that everything was fine. Even when I analyze the JSON message that is being sent, there is valid JSON syntax being used. 
+<p align="center">
+  <img src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/2f6a07f0-7aff-4f5e-b2a1-c74aeb013505" alt="IMG_2322">
+</p>
 
 ## References and Resources
 
