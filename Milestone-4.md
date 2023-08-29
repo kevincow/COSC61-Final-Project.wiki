@@ -13,6 +13,11 @@ Here is the general timeline of how I implemented the Immaculate Grid game, list
     * Creation of the JS file `script.js`. This file handled the interactive parts of the game. I did not know any JS besides `console.log()` before doing this project, so I also spent a lot of time first understanding how JS worked and particularly how I could have it interact with both HTML and PHP files through JSON or other means. 
     * Modification of the HTML file to support user interaction and have it collaborate with my JS file. Again, I had zero knowledge of how to do this, so much of my time was spent figuring out how this could be done. 
     * Took 12 hours to get a basic working game using hard-coded prompts. Most of the time was devoted towards understanding JS and getting it to interact with the HTML and PHP files. 
+<p align="center">
+<img src=https://github.com/kevincow/COSC61-Final-Project/assets/23646234/f01ba95f-13b4-486f-a27d-7f5a5ba8a1a2 alt="mov1")>
+<img src=https://github.com/kevincow/COSC61-Final-Project/assets/23646234/789c02d1-78d3-4280-9bd8-85983c1d6853 alt="mov2")>
+</p>
+
 * (8/25) - Randomization of Prompts
     * Until now, the prompts were hard-coded in and the game was essentially the same game that was being played each time a new game was initiated. I created a database of prompts (which can be seen through the `prompts.sql` script in the subdirectory) with strategically-chosen attributes, which were prompt_id, prompt_name, sql_condition, image_name. With these attributes, I would be able to choose random prompts via a simple call to the random function in JS and also obtain the displayed prompt name (which will also be used to match prompts during communication between different files), the template SQL condition associated with the prompt, and also an image if there is an associated image for the prompt (e.g. the path an image of the New York Yankees logo in the images folder). 
     * Created a new `prompts.php` file that retrieves all of the prompts stored on RDS and encodes it in JSON form, sending it over to `script.js`.
