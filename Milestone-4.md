@@ -35,5 +35,65 @@ Here is the general timeline of how I implemented the Immaculate Grid game, list
   <img src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/2f6a07f0-7aff-4f5e-b2a1-c74aeb013505" alt="IMG_2322">
 </p>
 
+## Final Result
+<p align="center">
+  <img src=https://github.com/kevincow/COSC61-Final-Project/assets/23646234/e97d4a32-11a1-4a8d-8747-bfc6d11b55dc alt="IMG3">
+</p>
+
 ## References and Resources
+I knew virtually no HTML, JS, PHP, or CSS coming into this project. In addition to the course notes regarding the usage of mysqli in PHP files, I give credit and thanks to the following resources for teaching me:
+* Importing MySQL database to AWS RDS
+    * Daniel Lubliner for his walkthrough on how he was able to successfully do it
+        * https://aws.amazon.com/tutorials/move-to-managed/migrate-my-sql-to-amazon-rds/
+        * https://www.youtube.com/watch?v=fX4-YiXxTn0
+        * https://stackoverflow.com/questions/15644697/mysqlworkbench-giving-version-error-on-exporting-database
+        * https://www.youtube.com/watch?v=7st8lYP_mJs
+        * https://stackoverflow.com/questions/65210574/mysql-workbench-wont-connect-to-aws-rds-db-error-unable-to-connect-to-local
+    * The dozens of StackOverflow forums for helping me figure out the issue with my Route Table
+* HTML
+    * https://www.w3schools.com/html/html_tables.asp
+    * https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Basics
+    * https://www.canto.com/blog/insert-image-html/
+    * https://www.w3schools.com/tags/tag_button.asp
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button
+    * https://www.geeksforgeeks.org/how-to-use-php-in-html/
+    * https://www.digitalocean.com/community/tutorials/how-to-add-javascript-to-html
+    * https://www.hostinger.com/tutorials/add-javascript-to-html
+    * https://www.w3schools.com/html/html_css.asp
+* PHP
+    * https://www.w3schools.com/php/php_functions.asp
+    * https://www.w3schools.com/php/php_file_create.asp
+    * https://www.php.net/manual/en/function.substr.php
+    * https://www.w3schools.com/php/func_string_substr.asp
+    * https://www.w3schools.com/php/php_echo_print.asp
+    * https://www.php.net/manual/en/function.print.php
+    * https://www.w3schools.com/php/php_json.asp
+    * https://www.php.net/manual/en/book.json.php
+    * https://www.nidup.io/blog/manipulate-json-files-in-php
+* CSS
+    * https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics
+    * https://www.w3schools.com/cssref/sel_hover.php
+    * https://developer.mozilla.org/en-US/docs/Web/CSS/:active
+    * https://www.w3schools.com/css/css_pseudo_classes.asp
+    * https://www.w3schools.com/css/css3_buttons.asp
+    * https://blog.hubspot.com/website/change-text-color-css
+* JS
+    * https://www.w3schools.com/js/js_scope.asp 
+    * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+    * https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/JavaScript_basics
+    * https://www.w3schools.com/js/
+    * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+    * https://www.tutorialsteacher.com/javascript/javascript-function
+    * https://www.freecodecamp.org/news/understanding-functions-in-javascript/
+    * https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+    * https://www.w3schools.com/jsref/api_fetch.asp
+    * https://www.geeksforgeeks.org/javascript-fetch-method/
+    * https://www.jefersonsilva.me/articles/concurrency-with-fetch
+    * https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById
+    * https://www.programiz.com/javascript/json
+    * https://www.educative.io/answers/what-is-documentgetelementbyid-in-javascript
+    * https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
+    * https://www.w3schools.com/jsref/met_loc_reload.asp
+
+
 
