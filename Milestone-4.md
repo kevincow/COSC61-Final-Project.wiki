@@ -161,7 +161,50 @@ Here is the result for this approach:
 
 Evidently the home team has an advantage over the away team, winning almost 13,000 more games than the away team and scoring on average 0.15 more runs. If we look at this proportionally, the home team has won around 55% of all professional games played, while the away team has won only 45% of all games played. While this may not seem a lot, we should remember that given the extremely large sample size of games, we should expect the law-of-large-numbers to hold if the outcome of the game has no bias between the home or away team (so it should be split 50-50 with a 0 expected run advantage without any preference toward either side). A 55% to 45% split with our dataset's sample size of around 150,000 games is considerably large. It might help to think of it similar to presidential elections: we consider a 55-45 popular vote margin as a landslide victory for the winning candidate.
 
-### 2. Just looking at the past thirty years, have game lengths increased? Is there a relationship between game lengths and the attendance of a game?
+### 2. Is there a relationship between game lengths and the attendance of a game?
+In order to find the relationship between game lengths and the attendance, this simple query would be a good start:
+```
+SELECT attendance, length_minutes 
+FROM game
+WHERE attendance <> 0
+ORDER BY length_minutes DESC;
+```
+Note that we filter out any games in which attendance was 0 since the attendance being 0 for these were caused by special reasons, such as COVID protocols and union strikes, and absolutely not due to the length of the game. The result of this query is too long to be fit in a single screenshot, but the .csv file displaying the results can be found here. It is difficult to pick-up on any relationship in the data with just the naked eye, so we try leaning into a more statistical analysis. While there is no built in correlation or OLS regression function in SQL, we can hardcode it as such:
+```
+SELECT
+    (COUNT(*) * SUM(attendance * length_minutes) - SUM(attendance) * SUM(length_minutes)) /
+    SQRT((COUNT(*) * SUM(attendance * attendance) - SUM(attendance) * SUM(attendance)) * (COUNT(*) * SUM(length_minutes * length_minutes) - SUM(length_minutes) * SUM(length_minutes))) AS correlation,
+    (COUNT(*) * SUM(length_minutes * attendance) - SUM(length_minutes) * SUM(attendance)) /
+    (COUNT(*) * SUM(length_minutes * length_minutes) - SUM(length_minutes) * SUM(length_minutes)) AS OLS_slope
+FROM game
+WHERE attendance <> 0;
+```
+The result of this is quite surprising. 
+
+<img width="202" alt="image" src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/f54e487b-1f9e-4698-aa01-61b4fb705158">
+
+
+There seems to be a weak, _positive_ correlation between the attendance of a game and the length of the game, which completely contradicts the narrative the Commissioner of Baseball Rob Manfred that people are too bored and no longer have the attention spans of long baseball games. In fact, the OLS slope line suggests that with each minute a baseball game is longer, 127 more people will attend the game. However, it must be stressed that there definitely are many confounding variables that are time-linked. For example, baseball has grown in game length over the years due to change in playing philosophy since the early days (e.g. it is better to warm up and use more pitchers instead of having your starter out there the entire game), and baseballs stadiums have also expanded in size over time as well.  
+
+In an effort to control the affects of large long-term trends on the analysis of our relationship, we now reanalyze this but limiting the results to just the past 30 years. We can modify both queries by adding a `date >= '1983-01-01'` condition in the WHERE clause. The overall results of the modified first query are once again in .csv format here, and the modified second query's results are displayed here:
+
+<img width="198" alt="image" src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/6a64f2e8-0da1-4bcb-aa47-5413de0922d1">
+
+By narrowing the time of our analysis, we can see this relationship is now weaker, yet it is _still positive_. It is now 47 more people will attend the game for each minute a game is longer.
+
+We can now visualize the relationship with the help of python. 
+
+<p align="center">
+
+  <img src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/414b4a34-56a2-437a-844c-871e28a9df5d" alt="question2.1">
+
+  <img src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/7fb2cfd0-1ae1-4ca7-922a-cf4c23fb8e41" alt="question2.2">
+
+</p>
+
+Evidently, it's pretty difficult to find a strong relationship between the two, and with the presence of confounding variables, we can't demonstrate causality between game length and attendance. However, this analysis does serve as evidence against what the MLB commissioner's claim is regarding longer games and decreased attendance. 
+
+
 ### 3. Are strikeouts becoming more common at the professional level?
 There are quite a few ways to approach this given my dataset but here is one way:
 ```
