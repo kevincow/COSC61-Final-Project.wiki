@@ -1,4 +1,4 @@
-The database feature/enhancement that I created for this part of the project is the immaculate-grid. Be sure to check [this](https://github.com/kevincow/COSC61-Final-Project/blob/main/Milestone-4/immaculate-grid/README.md) out for some additional documentation related more specifically to it.
+The database feature/enhancement that I created for this part of the project is the immaculate-grid. Be sure to check [this README](https://github.com/kevincow/COSC61-Final-Project/blob/main/Milestone-4/immaculate-grid/README.md) out for some additional documentation related more specifically to it.
 
 ## Timeline and Implementation Notes
 Here is the general timeline of how I implemented the Immaculate Grid game, listed in the general order of my workflows:
