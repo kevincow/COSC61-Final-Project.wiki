@@ -36,6 +36,7 @@ Here is the general timeline of how I implemented the Immaculate Grid game, list
 </p>
 
 ## Final Result
+The link to a video with around 20 minutes of my gameplay is way too large to be stored here, but it can be found [here](https://drive.google.com/file/d/1SUqj6fXK3nTCg7GRLq4a85wilPRJ7OyH/view?usp=sharing).
 <p align="center">
   <img src=https://github.com/kevincow/COSC61-Final-Project/assets/23646234/e97d4a32-11a1-4a8d-8747-bfc6d11b55dc alt="IMG3">
 </p>
