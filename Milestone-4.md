@@ -107,13 +107,15 @@ GROUP BY season
 ORDER BY strikeouts_per_game DESC;
 ```
 
-One can think of the strikeouts_per_game as the expected number of times a player will strikeout in one single game. The query groups this value by year so the yearly trend can be analyzed.
+One can think of the strikeouts_per_game as the expected number of times a player will strikeout in one single game. The query groups this value by year so the yearly trend can be analyzed. The result of the query is too long to be captured in one screenshot, but here is a csv file with the exported query results. Additionally, through Jupyter Notebook, I was able to obtain the following visualization of the query results which demonstrate a clear result:
 
 <p align="center">
-  <img src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/d133f57c-5b01-4f75-abe4-0740df49123a" alt="IMG_2322">
+
+  <img src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/4d11d1db-c6d8-4259-88a3-11af65754c13" alt="question3">
+
 </p>
 
-From this results of this query, strikeouts are becoming more common at the professional level as the seasons that come up at the top of the results are all from recent years. This increase in strikeouts, however, was not a gradual increase, as we do not see a general trend where the all of the earlier years have the lowest strikeouts per game. Rather, this increase was a sudden spike that occurred starting 2009ish onwards. This can definitely be attributed to changing hitting philosophies, as the launch-angle approach that championed the three-true outcomes (homers, strikeouts, or walks) was adopted in-large by professional hitters while the more traditional contact-based approach (which leads to less strikeouts) was dropped. Moreover, the widespread popularization of the shift at around 2010 may have also contributed to this increase in strikeouts as contact-hitting became less effective because players resorted to swinging for the fences (since the only way to beat the shift for many players was to hit over them, which will also increase strikeout rates since players now focused on power instead of contact). 
+One could look at this plot and see that there is a very evident trend where the number of strikeouts per game is increasing. From these results, strikeouts are becoming more common at the professional level as the seasons that come up at the top of the results are all from recent years. This increase in strikeouts, however, was not a gradual increase, as we do not see a general trend where the all of the earlier years have the lowest strikeouts per game. Rather, this increase was a sudden spike that occurred starting 2009ish onwards. This can definitely be attributed to changing hitting philosophies, as the launch-angle approach that championed the three-true outcomes (homers, strikeouts, or walks) was adopted in-large by professional hitters while the more traditional contact-based approach (which leads to less strikeouts) was dropped. Moreover, the widespread popularization of the shift at around 2010 may have also contributed to this increase in strikeouts as contact-hitting became less effective because players resorted to swinging for the fences (since the only way to beat the shift for many players was to hit over them, which will also increase strikeout rates since players now focused on power instead of contact). 
 
 ### 4. Just looking at the past thirty years, have game lengths increased? Is there a relationship between game lengths and the attendance of a game?
 
