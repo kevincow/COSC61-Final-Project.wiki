@@ -96,6 +96,8 @@ I knew virtually no HTML, JS, PHP, or CSS coming into this project. In addition 
     * https://www.w3schools.com/jsref/met_loc_reload.asp
 
 ## Answers to Questions
+It should first be pointed out that there will be some visualizations to help aid the answer to these questions. These visualizations are written in python and can be found in [this Jupyter notebook file](https://github.com/kevincow/COSC61-Final-Project/blob/main/Milestone-4/visualizations/visualization.ipynb). All of these questions utilize a SQL query, and for those with python visualizations, we export a .csv file from the query results and upload it as a dataframe via pandas.  
+
 ### 1. How important is home-team advantage? How many times has the home team won and how many times has the away team won?
 Before we directly query the number of times the home and away teams have won, we first need to write a SQL function that helps us return the total score of a game from its linescore. While the linescore on first glance may appear to be an integer, it is actually string composed of numbers that where each digit represents the number of runs scored in an inning (and innings with double-digit runs also have parentheses surrounding them). We write this function SumDigits() in order to retrieve the number of runs a team scores in a game from its linescore:
 ```
