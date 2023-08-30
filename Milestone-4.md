@@ -204,8 +204,49 @@ We can now visualize the relationship with the help of python.
 
 Evidently, it's pretty difficult to find a strong relationship between the two, and with the presence of confounding variables, we can't demonstrate causality between game length and attendance. However, this analysis does serve as evidence against what the MLB commissioner's claim is regarding longer games and decreased attendance. 
 
+### 3. Do the Yankees, on average, score more runs when Derek Jeter is leading off, relative to when he is in the lineup but not leading off?
+Questions like these are often hotly debated amongst baseball analytics enthusiasts as many are interested in seeing how much of an impact the order of a lineup can have on the outcome of a game. Similar to question 1, we need the help of the `sumDigits()` function in order to calculate the total runs scored. We use the following query:
+```
+SELECT
+    A.avg_runs AS average_runs_Jeter_leadoff,
+    B.avg_runs AS average_runs_Jeter_not_leadoff
+FROM
+(
+    SELECT AVG(SumDigits(line_score)) AS avg_runs
+    FROM game_stats
+    JOIN game ON game_stats.game_id = game.game_id
+    JOIN game_lineup ON game_stats.game_id = game_lineup.game_id
+    WHERE p1_id =
+        (SELECT playermanager_id
+        FROM playermanager
+        WHERE first_name = "Derek" AND last_name = "Jeter")
+        AND game_stats.team_id = 
+        (SELECT team_id 
+        FROM team 
+        WHERE team_name = "New York Yankees")
+) A
+CROSS JOIN
+(
+    SELECT AVG(SumDigits(line_score)) AS avg_runs
+    FROM game_stats
+    JOIN game ON game_stats.game_id = game.game_id
+    JOIN game_lineup ON game_stats.game_id = game_lineup.game_id
+    JOIN playermanager ON 
+        (playermanager.playermanager_id IN (p2_id, p3_id, p4_id, p5_id, p6_id, p7_id, p8_id, p9_id))
+        AND playermanager.first_name = "Derek" AND playermanager.last_name = "Jeter"
+    WHERE game_stats.team_id = 
+        (SELECT team_id 
+        FROM team 
+        WHERE team_name = "New York Yankees")
+) B;
+```
+This is the result:
 
-### 3. Are strikeouts becoming more common at the professional level?
+![image](https://github.com/kevincow/COSC61-Final-Project/assets/23646234/208aed1a-e3ee-4bc1-bda7-19d58219cfd9)
+
+From this result, we find that the New York Yankees score approximately 0.25 more runs on average with Derek Jeter leading off than when he is not leading off (but still in the lineup). This may be attributed to a few different factors. One, Derek Jeter may simply be more comfortable as a leadoff hitter than he is elsewhere in the lineup. Second, the type of hitter Derek Jeter is, which is highly contact-oriented, would cause Jeter to be more productive as a leadoff hitter than elsewhere in the lineup. The power hitters come up directly after the leadoff man, so it may be better to have a player who can simply get on base more so that there are more run-creation opportunities once the power hitters come to the plate directly afterward. Third, Derek Jeter, with his hitting ability, would be better at setting the tone for the offense than other players would have been as the leadoff hitter. 
+
+### 4. Are strikeouts becoming more common at the professional level?
 There are quite a few ways to approach this given my dataset but here is one way:
 ```
 SELECT SUM(strikeouts) / SUM(games) AS strikeouts_per_game, season
@@ -224,7 +265,25 @@ One can think of the strikeouts_per_game as the expected number of times a playe
 
 One could look at this plot and see that there is a very evident trend where the number of strikeouts per game is increasing. From these results, strikeouts are becoming more common at the professional level as the seasons that come up at the top of the results are all from recent years. This increase in strikeouts, however, was not a gradual increase, as we do not see a general trend where the all of the earlier years have the lowest strikeouts per game. Rather, this increase was a sudden spike that occurred starting 2009ish onwards. This can definitely be attributed to changing hitting philosophies, as the launch-angle approach that championed the three-true outcomes (homers, strikeouts, or walks) was adopted in-large by professional hitters while the more traditional contact-based approach (which leads to less strikeouts) was dropped. Moreover, the widespread popularization of the shift at around 2010 may have also contributed to this increase in strikeouts as contact-hitting became less effective because players resorted to swinging for the fences (since the only way to beat the shift for many players was to hit over them, which will also increase strikeout rates since players now focused on power instead of contact). 
 
-### 4. Which franchises have been the most successful (in terms of winning games, not necessarily championships)?
+### 5. Which franchises have been the most successful (in terms of winning games, not necessarily championships)?
+From looking at a pure win standpoint, we use the following query to see which teams have won the most:
+```
+SELECT franchise.franchise_id AS franchise_id, franchise.franchise_name AS franchise, SUM(wins) AS wins 
+FROM team
+	JOIN team_season ON team.team_id = team_season.team_id
+    JOIN franchise ON team.franchise_id = franchise.franchise_id
+GROUP BY franchise.franchise_id
+ORDER BY wins DESC;
+```
 
+The output can be found here in this .csv file. Interestingly enough, the list goes Giants, Dodgers, and Cubs as the top 3, and the 27-time World Series Champions the Yankees place 7th on this list. It should be noted that this query merely sums up the number of wins, which means that franchises that have existed for longer will have an advantage since they had a head-start in accumulating wins. We can modify the query to adjust for this by looking at the win percentage instead:
+```
+SELECT franchise.franchise_id AS franchise_id, franchise.franchise_name AS franchise, SUM(wins) / (SUM(wins) + SUM(losses)) AS win_percentage
+FROM team
+	JOIN team_season ON team.team_id = team_season.team_id
+    JOIN franchise ON team.franchise_id = franchise.franchise_id
+GROUP BY franchise.franchise_id
+ORDER BY win_percentage DESC;
+```
 
-
+The results of this query can be found here in this .csv file. At a quick glance, we see that the most successful franchises are franchises that the average MLB follower would not recognize (the best team is the Boston Red Stockings, which were a 19th century team that the modern day Red Sox took name inspiration from). This is because the database includes short-lived teams that no longer exist. When a team only plays for a single season, they can amass a much larger winning percentage (or a much smaller one) due to the smaller sample size of games. The best currently-existing franchise on the list is the Milwaukee Brewers who have won 58% of games (not to be confused with an old Milwaukee Brewers with a 66.7% win-rate that was discontinued). The New York Yankees finish second out of current franchises with a 56.8% win percentage. Thus, using this metric, the Brewers and Yankees are the most successful currently-existing franchises. However, the results of the query demonstrate the flaw of this metric in the sense that having an extremely high win-rate does not equate long-term success as many of the top franchises from this query no longer exist. In order to truly quantify how successful a team has been historically, we need to strike a balance between the proportion of wins with the number of games/wins the team has. 
