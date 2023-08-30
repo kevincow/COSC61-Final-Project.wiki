@@ -97,7 +97,71 @@ I knew virtually no HTML, JS, PHP, or CSS coming into this project. In addition 
 
 ## Answers to Questions
 ### 1. How important is home-team advantage? How many times has the home team won and how many times has the away team won?
-### 2. Which franchises have been the most successful (in terms of winning games, not necessarily championships)?
+Before we directly query the number of times the home and away teams have won, we first need to write a SQL function that helps us return the total score of a game from its linescore. While the linescore on first glance may appear to be an integer, it is actually string composed of numbers that where each digit represents the number of runs scored in an inning (and innings with double-digit runs also have parentheses surrounding them). We write this function SumDigits() in order to retrieve the number of runs a team scores in a game from its linescore:
+```
+DELIMITER //
+CREATE FUNCTION SumDigits(str TEXT) RETURNS INT
+DETERMINISTIC
+BEGIN
+	DECLARE i INT DEFAULT 1;
+    DECLARE sum INT DEFAULT 0;
+    DECLARE currentChar CHAR(1);
+    DECLARE strLength INT;
+    
+    SET strLength = CHAR_LENGTH(str);
+    
+    WHILE i <= strLength DO
+		SET currentChar = SUBSTRING(str, i, 1);
+        IF currentChar REGEXP '^[0-9]$' THEN
+			SET sum = sum + CAST(currentChar AS UNSIGNED);
+		END IF;
+        SET i = i + 1;
+	END WHILE;
+    
+    RETURN SUM;
+END //
+DELIMITER ;
+```
+
+Now we can retrieve separately the number of times the home and away teams have won. The following query retrieves the total number of times the home team has won:
+```
+SELECT COUNT(*) AS home_wins
+FROM game
+JOIN game_stats home_stats ON game.home_team_id = home_stats.team_id AND game.game_id = home_stats.game_id
+JOIN game_stats away_stats ON game.visit_team_id = away_stats.team_id AND game.game_id = away_stats.game_id
+WHERE SumDigits(home_stats.line_score) > SumDigits(away_stats.line_score);
+```
+We make a slight modification in order to retrieve the number of away team wins:
+```
+SELECT COUNT(*) AS away_wins
+FROM game
+JOIN game_stats home_stats ON game.home_team_id = home_stats.team_id AND game.game_id = home_stats.game_id
+JOIN game_stats away_stats ON game.visit_team_id = away_stats.team_id AND game.game_id = away_stats.game_id
+WHERE SumDigits(home_stats.line_score) < SumDigits(away_stats.line_score);
+```
+
+Here are the results:
+
+<img width="86" alt="image" src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/1cefa4b5-d259-4ae3-9932-e435e1abe3ce">
+<img width="103" alt="image" src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/76d80429-b4bd-490c-995b-c508cb464b16">
+
+
+Additionally, we can look at this question from an expected value standpoint. Using the following query, we can find the expected value of runs the home team will outscore the away team in any given game: 
+```
+SELECT AVG(SumDigits(home_stats.line_score) - SumDigits(away_stats.line_score)) AS expected_run_advantage
+FROM game
+JOIN game_stats home_stats ON game.home_team_id = home_stats.team_id AND game.game_id = home_stats.game_id
+JOIN game_stats away_stats ON game.visit_team_id = away_stats.team_id AND game.game_id = away_stats.game_id;
+```
+
+Here is the result for this approach:
+
+<img width="165" alt="image" src="https://github.com/kevincow/COSC61-Final-Project/assets/23646234/57b72258-36c4-46c6-88fd-3bdd4e21c972">
+
+
+Evidently the home team has an advantage over the away team, winning almost 13,000 more games than the away team and scoring on average 0.15 more runs. If we look at this proportionally, the home team has won around 55% of all professional games played, while the away team has won only 45% of all games played. While this may not seem a lot, we should remember that given the extremely large sample size of games, we should expect the law-of-large-numbers to hold if the outcome of the game has no bias between the home or away team (so it should be split 50-50 with a 0 expected run advantage without any preference toward either side). A 55% to 45% split with our dataset's sample size of around 150,000 games is considerably large. It might help to think of it similar to presidential elections: we consider a 55-45 popular vote margin as a landslide victory for the winning candidate.
+
+### 2. Just looking at the past thirty years, have game lengths increased? Is there a relationship between game lengths and the attendance of a game?
 ### 3. Are strikeouts becoming more common at the professional level?
 There are quite a few ways to approach this given my dataset but here is one way:
 ```
@@ -117,7 +181,7 @@ One can think of the strikeouts_per_game as the expected number of times a playe
 
 One could look at this plot and see that there is a very evident trend where the number of strikeouts per game is increasing. From these results, strikeouts are becoming more common at the professional level as the seasons that come up at the top of the results are all from recent years. This increase in strikeouts, however, was not a gradual increase, as we do not see a general trend where the all of the earlier years have the lowest strikeouts per game. Rather, this increase was a sudden spike that occurred starting 2009ish onwards. This can definitely be attributed to changing hitting philosophies, as the launch-angle approach that championed the three-true outcomes (homers, strikeouts, or walks) was adopted in-large by professional hitters while the more traditional contact-based approach (which leads to less strikeouts) was dropped. Moreover, the widespread popularization of the shift at around 2010 may have also contributed to this increase in strikeouts as contact-hitting became less effective because players resorted to swinging for the fences (since the only way to beat the shift for many players was to hit over them, which will also increase strikeout rates since players now focused on power instead of contact). 
 
-### 4. Just looking at the past thirty years, have game lengths increased? Is there a relationship between game lengths and the attendance of a game?
+### 4. Which franchises have been the most successful (in terms of winning games, not necessarily championships)?
 
 
 
